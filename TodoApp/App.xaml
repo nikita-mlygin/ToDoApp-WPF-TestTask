@@ -1,0 +1,9 @@
+﻿<Application
+    x:Class="TodoApp.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:TodoApp">
+    <Application.Resources>
+        <ResourceDictionary Source="/Core/DataTemplates/Views.xaml" />
+    </Application.Resources>
+</Application>

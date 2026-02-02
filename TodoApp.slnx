@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TodoApp.Backend/TodoApp.Backend.csproj" />
+  <Project Path="TodoApp/TodoApp.csproj" />
+</Solution>

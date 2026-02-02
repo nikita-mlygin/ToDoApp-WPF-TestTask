@@ -1,0 +1,170 @@
+﻿<UserControl
+    x:Class="TodoApp.Features.Tasks.TasksPage.TaskPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:listview="clr-namespace:TodoApp.Features.Tasks.ListView"
+    xmlns:local="clr-namespace:TodoApp.Features.Tasks.TasksPage"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    d:Background="White"
+    d:DataContext="{d:DesignInstance local:TasksPageViewModel}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    </UserControl.Resources>
+    <Grid>
+
+        <DockPanel Margin="10">
+            <DockPanel.Style>
+                <Style TargetType="DockPanel">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                            <Setter Property="Effect">
+                                <Setter.Value>
+                                    <BlurEffect Radius="5" />
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DockPanel.Style>
+            <!--  верхняя панель с кнопками  -->
+            <Grid Margin="0,0,0,10" DockPanel.Dock="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <!--  левая часть  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  правая часть  -->
+                </Grid.ColumnDefinitions>
+
+                <!--  левая часть  -->
+                <StackPanel
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    Orientation="Horizontal">
+                    <Button
+                        Width="120"
+                        Height="30"
+                        Margin="0,0,10,0"
+                        Command="{Binding AddTaskCommand}"
+                        Content="Добавить задачу" />
+                    <Button
+                        Width="120"
+                        Height="30"
+                        Command="{Binding LoadTasksCommand}"
+                        Content="Обновить список" />
+                </StackPanel>
+
+                <!--  правая часть  -->
+                <StackPanel
+                    Grid.Column="1"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <!--  фильтры  -->
+                    <Button
+                        Width="30"
+                        Height="30"
+                        Click="FilterButton_Click"
+                        ToolTip="Фильтрация">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Opacity" Value="0.6" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsFilterApplied}" Value="True">
+                                        <Setter Property="Opacity" Value="1" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <TextBlock FontSize="14" Text="⛃" />
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Command="{Binding ChangeFilersCommand}" Header="Изменить фильтры" />
+                                <MenuItem
+                                    Command="{Binding ResetFiltersCommand}"
+                                    Header="Сбросить фильтры"
+                                    IsEnabled="{Binding IsFilterApplied}" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+
+                    <!--  сортировка  -->
+                    <Button
+                        Width="30"
+                        Height="30"
+                        Margin="8,0,0,0"
+                        Click="SortButton_Click"
+                        ToolTip="Сортировка">
+
+                        <TextBlock FontSize="14" Text="⇅" />
+
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem
+                                    Command="{Binding ChangeSortCommand}"
+                                    CommandParameter="CreatedDesc"
+                                    Header="По дате создания (новые)" />
+                                <MenuItem
+                                    Command="{Binding ChangeSortCommand}"
+                                    CommandParameter="CreatedAsc"
+                                    Header="По дате создания (старые)" />
+                                <MenuItem
+                                    Command="{Binding ChangeSortCommand}"
+                                    CommandParameter="Deadline"
+                                    Header="По дедлайну" />
+                                <MenuItem
+                                    Command="{Binding ChangeSortCommand}"
+                                    CommandParameter="Status"
+                                    Header="По статусу" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </StackPanel>
+            </Grid>
+            <StackPanel DockPanel.Dock="Bottom">
+                <Button
+                    Width="120"
+                    Height="30"
+                    Margin="10,0,0,0"
+                    HorizontalAlignment="Right"
+                    Command="{Binding PrintTasksCommand}"
+                    Content="Печать задач" />
+            </StackPanel>
+            <!--  TaskListView через UserControl  -->
+            <listview:UserControl1 DataContext="{Binding TaskList}" />
+
+
+
+        </DockPanel>
+
+        <!--  overlay  -->
+        <Border
+            d:Visibility="Collapsed"
+            Background="#00000000"
+            Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Border
+                Padding="20"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="White"
+                CornerRadius="8">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ProgressBar
+                        Width="200"
+                        Height="6"
+                        IsIndeterminate="True" />
+                    <TextBlock
+                        Margin="0,12,0,0"
+                        HorizontalAlignment="Center"
+                        Text="синхронизация с базой данных..." />
+                </StackPanel>
+            </Border>
+
+        </Border>
+    </Grid>
+</UserControl>

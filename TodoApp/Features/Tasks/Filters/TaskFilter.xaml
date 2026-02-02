@@ -1,0 +1,110 @@
+﻿<UserControl
+    x:Class="TodoApp.Features.Tasks.Filters.TaskFilter"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:TodoApp.Features.Tasks.Filters"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+    d:DataContext="{d:DesignInstance local:TaskFiltersViewModel}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Loaded="UserControl_Loaded"
+    mc:Ignorable="d">
+    <UserControl.RenderTransform>
+        <ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+    </UserControl.RenderTransform>
+    <Border
+        Width="420"
+        Padding="20"
+        Background="White"
+        CornerRadius="8">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!--  статус  -->
+            <GroupBox Margin="0,0,0,10" Header="Статус">
+                <ComboBox
+                    Width="220"
+                    ItemsSource="{Binding AvailableStatuses}"
+                    SelectedItem="{Binding Status}" />
+            </GroupBox>
+
+            <!--  дата создания  -->
+            <GroupBox
+                Grid.Row="1"
+                Margin="0,0,0,10"
+                Header="Дата создания">
+                <StackPanel Orientation="Horizontal">
+                    <xctk:DateTimePicker
+                        Width="160"
+                        Format="ShortDate"
+                        Value="{Binding CreatedFrom}" />
+                    <TextBlock
+                        Margin="8,0"
+                        VerticalAlignment="Center"
+                        Text="—" />
+                    <xctk:DateTimePicker
+                        Width="160"
+                        Format="ShortDate"
+                        Value="{Binding CreatedTo}" />
+                </StackPanel>
+            </GroupBox>
+
+            <!--  дедлайн  -->
+            <GroupBox
+                Grid.Row="2"
+                Margin="0,0,0,10"
+                Header="Дедлайн">
+                <StackPanel Orientation="Horizontal">
+                    <xctk:DateTimePicker
+                        Width="160"
+                        Format="ShortDate"
+                        Value="{Binding DeadlineFrom}" />
+                    <TextBlock
+                        Margin="8,0"
+                        VerticalAlignment="Center"
+                        Text="—" />
+                    <xctk:DateTimePicker
+                        Width="160"
+                        Format="ShortDate"
+                        Value="{Binding DeadlineTo}" />
+                </StackPanel>
+            </GroupBox>
+
+            <!--  кнопки  -->
+            <StackPanel
+                Grid.Row="5"
+                Margin="0,10,0,0"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+
+                <Button
+                    Width="80"
+                    Margin="0,0,10,0"
+                    Command="{Binding ClearCommand}"
+                    Content="Очистить" />
+
+                <Button
+                    Width="100"
+                    Command="{Binding SaveCommand}"
+                    Content="Применить"
+                    IsDefault="True" />
+
+                <Button
+                    Width="100"
+                    Margin="10,0,0,0"
+                    Command="{Binding CancelCommand}"
+                    Content="Отмена"
+                    IsCancel="True" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>
