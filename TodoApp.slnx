@@ -1,4 +1,14 @@
 <Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Элементы решения/Images/">
+    <File Path="Images/1.png" />
+    <File Path="Images/2.PNG" />
+    <File Path="Images/3.PNG" />
+    <File Path="Images/4.PNG" />
+    <File Path="Images/5.png" />
+  </Folder>
   <Project Path="TodoApp.Backend/TodoApp.Backend.csproj" />
   <Project Path="TodoApp/TodoApp.csproj" />
 </Solution>
